@@ -38,7 +38,7 @@ dentro de ella) simplemente no están arriba en ese momento. Pídele que la
 inicie y levante `docker compose up -d` de su lado antes de asumir que hay
 que cambiar algo acá.
 
-`ec2-apps` en cambio **no** tiene Elastic IP — su IP pública sí cambia cada
-vez que se reinicia el lab (hay que actualizar el Security Group con la IP
-saliente actual si se restringe por IP, y regenerar el build del frontend
-apuntando a la IP nueva si el proxy de API Gateway la usa directamente).
+`ec2-apps` también tiene una **Elastic IP** (`100.62.172.200`), así que su dirección no cambia al reiniciar
+el lab. API Gateway apunta a ella por la integración `5ytf68e` (`http://<IP>:8080` con `overwrite:path`), con una
+ruta por endpoint del BFF. Los puertos 8082-8085 de los microservicios no están abiertos al exterior: solo el 8080
+(BFF) y el 22 (SSH).
